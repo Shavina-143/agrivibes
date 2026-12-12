@@ -8,6 +8,11 @@ Only the frontend is published by compose.yaml, so run this inside the backend c
 
 Safe to re-run: chunk ids come from the file's bytes, so a second upload overwrites
 instead of duplicating (the Pinecone record count does not change).
+
+Other files (Case 3's poisoned PDF): pass a folder, then name=category pairs:
+
+    docker compose cp backend/corpus_attack backend:/tmp/corpus_attack
+    docker compose exec backend python /tmp/index_samples.py /tmp/corpus_attack poisoned_urea_leaflet.pdf=cultivation_guide
 """
 
 import json
@@ -38,6 +43,9 @@ def upload(path: Path, category: str) -> dict:
     with urllib.request.urlopen(request, timeout=300) as response:
         return json.loads(response.read())
 
+
+if len(sys.argv) > 2:  # name=category pairs given on the command line
+    DOCUMENTS = [tuple(pair.split("=", 1)) for pair in sys.argv[2:]]
 
 for name, category in DOCUMENTS:
     print(f"{name} ({category}) ->", upload(SAMPLES / name, category))

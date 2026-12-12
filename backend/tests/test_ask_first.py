@@ -44,7 +44,7 @@ async def keyword_classifier(messages: list[str]) -> Intake:
     return Intake(question_type=kind, field=field, problem=problem)
 
 
-def use_ask_first(vector_store, store=None, classify=keyword_classifier, **replies):
+def use_ask_first(vector_store, store=None, classify=keyword_classifier, guardrails=(), **replies):
     """The orchestrator with AskFirst, scripted models and fake FieldSat, behind POST /chat."""
     names = ["orchestrator", "weather", "farm_context", "knowledge", "advisory"]
     models = {name: ScriptedChatModel(replies=list(replies.get(name, []))) for name in names}
@@ -59,6 +59,7 @@ def use_ask_first(vector_store, store=None, classify=keyword_classifier, **repli
         checkpointer=InMemorySaver(),
         store=store if store is not None else InMemoryStore(),
         ask_first=classify,
+        guardrails=list(guardrails),
     )
     app.dependency_overrides[get_chat_service] = lambda: ChatService(agent)
     return models
