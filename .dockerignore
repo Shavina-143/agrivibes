@@ -1,0 +1,19 @@
+# Build context for deploy/render/Dockerfile (the repository root).
+# Secrets and local state never enter the build context.
+.env
+.env.*
+**/.env
+**/.env.*
+**/.venv
+.git
+.github
+.idea
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+**/tests
+backend/evals
+backend/samples
+backend/corpus_attack
+frontend/docs

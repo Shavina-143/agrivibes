@@ -1,0 +1,34 @@
+# Render Blueprint: AgriVibe as ONE free web service (see deploy/render/Dockerfile for why).
+# Only the Gradio frontend is reachable from the internet; the backend (8000) and FieldSat (8001)
+# listen on 127.0.0.1 inside the container.
+services:
+  - type: web
+    name: agrivibe
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      # Secrets: Render asks for these when the Blueprint is created. Never commit them.
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: COPERNICUS_CLIENT_ID
+        sync: false
+      - key: COPERNICUS_CLIENT_SECRET
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      # Not secret.
+      - key: LANGFUSE_BASE_URL
+        value: https://cloud.langfuse.com
+      - key: LANGFUSE_ENVIRONMENT
+        value: production
+      - key: MODERATION
+        value: "true"
