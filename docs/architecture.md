@@ -32,7 +32,7 @@ flowchart TD
     msg["POST /chat<br/>message, user_id, thread_id"] --> pdr
 
     subgraph orch["Orchestrator middleware (in order)"]
-        pdr["Case 3 · PersonalDataRedaction<br/>NIC + phone → [NIC] / [PHONE]"]
+        pdr["Case 3 · PersonalDataRedaction<br/>NIC + phone → [REDACTED_NIC] / [REDACTED_PHONE]"]
         pic{"Case 3 · PromptInjectionCheck<br/>direct attack?"}
         mod{"InputModeration"}
         lim["Phone PII · model/tool call limits"]

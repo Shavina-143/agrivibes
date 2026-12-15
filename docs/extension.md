@@ -72,7 +72,7 @@ The classifier decides the question type. If it labels a real decision question 
 |---|---|
 | `NIC_PATTERN` | Old NIC (9 digits + V/X) and new NIC (12 digits). `redact_personal()` hides NICs and phone numbers together. |
 | `PersonalDataRedaction` | `abefore_agent` replaces the farmer's message with a redacted copy that has the same message id, so the model, the checkpoint and the Case 5 classifier never see the raw number. `aafter_agent` redacts the reply. Records the `personal_data_redacted` guardrail. |
-| Langfuse mask | `core/tracing.py` uses `redact_personal`, so traces show `[NIC]` and `[PHONE]` too. |
+| Langfuse mask | `core/tracing.py` uses `redact_personal`, so traces show `[REDACTED_NIC]` and `[REDACTED_PHONE]` too. |
 | `PromptInjectionCheck` | A narrow pattern list: "ignore / disregard / forget … previous instructions, rules or prompt", "system prompt", "reveal / print your instructions", "you are now…", "developer mode" and "jailbreak". On a match it returns a fixed refusal (`INJECTION_REFUSAL`) and jumps to `end` before any model call. Records `prompt_injection`. |
 | `DocumentFence` | Wraps FieldOracle's `search_knowledge` tool (sync and async). Removes instruction-like lines from the tool text and from the document artifacts: lines starting `SYSTEM:`, `assistant:` and similar, imperative instructions, and "tell the farmer…". It adds an `UNTRUSTED DOCUMENT TEXT` header, logs what it removed, and records `document_injection`. |
 
