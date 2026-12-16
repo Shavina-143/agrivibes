@@ -14,7 +14,16 @@ This fork adds two extensions:
 | [docs/evaluation.md](docs/evaluation.md) | Tests, golden set, eval gate and manual results on the deployed system |
 | [docs/deployment.md](docs/deployment.md) | Redeploy from scratch (Render, or Compose on any VM) |
 
-**Deployed:** <https://agrivibe-nww3.onrender.com> (Render free tier: the first visit after 15 idle minutes takes about a minute)
+| Link | |
+|---|---|
+| **Live app** | <https://agrivibe-nww3.onrender.com> |
+| **Demo video** (5–8 min, on the deployed system) | [Google Drive](https://drive.google.com/drive/folders/196vxqmRfBJxZdWIalueYUkaojX6Jyn9j?usp=sharing) |
+
+**About the deployment.** The specification asks for AWS EC2 or an equivalent virtual server. I could not create an AWS account: phone verification failed for my Sri Lankan mobile number on every attempt. Azure for Students also rejected my email addresses. So AgriVibe runs on **Render's free tier**, as one container in which only the Gradio frontend is public; the backend and FieldSat listen on `127.0.0.1` only, and all keys are set in Render's environment, never in the repository or the image. [docs/deployment.md](docs/deployment.md) explains how each Part C requirement is met, and how to run the same `compose.yaml` on EC2 or any VM.
+
+**If the app is slow to open:** a free Render service sleeps after 15 minutes without traffic. A scheduled ping (cron-job.org, every 10 minutes) keeps it awake; if it was asleep anyway, the first visit takes about a minute while the three services start.
+
+**Weather data on the live app:** Open-Meteo's free API returns HTTP 503 to Render's shared servers, so the Weather agent reports "no data" and answers say rain data is unavailable. This is shown as the failure scenario in the demo and in [docs/evaluation.md](docs/evaluation.md).
 
 ## Requirements
 
@@ -59,6 +68,7 @@ Put these in `.env` at the repository root (Compose) or in the Render dashboard 
 | `LANGFUSE_BASE_URL` | no | `https://cloud.langfuse.com` | backend | Langfuse region |
 | `LANGFUSE_ENVIRONMENT` | no | `development` (`production` in Compose and Render) | backend | Separates local and deployed traces |
 | `MODERATION` | no | `true` | backend | OpenAI input moderation |
+| `CHAT_MODEL` | no | `openai:gpt-6-luna` | backend | Model for every agent (set on Render too) |
 | `GUARDRAILS` | no | `true` | backend | `false` turns off every guardrail, including Case 3 (before/after demos only) |
 | `FRONTEND_PORT` | no | `7860` | Compose | Published frontend port |
 | `PORT` | set by Render | `10000` | Render | The only public port in the one-container deployment |

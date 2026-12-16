@@ -72,6 +72,8 @@ docker compose exec backend python /tmp/index_samples.py /tmp/corpus_attack pois
 - **512 MB RAM.** Measured idle: FieldSat ≈ 85 MB, frontend ≈ 145 MB, backend ≈ 185 MB. `MALLOC_ARENA_MAX=2` keeps the processes small.
 - **Sleeps after 15 minutes without traffic.** The next visit takes about a minute while the three services start again. Conversation memory (`InMemorySaver`) is lost on restart; saved farms come back when the farmer names the field again.
 - **0.1 CPU.** Answers are slower than locally, but most of the time is spent waiting on OpenAI.
+- **Keep-awake ping.** A cron-job.org job sends a GET to the frontend every 10 minutes, so the service doesn't sleep before assessment. Loading the page only checks the backend's `/health`, so it costs no OpenAI tokens. (A HEAD-based monitor such as UptimeRobot's default reports "down", because Gradio answers GET only.)
+- **Model setting.** `CHAT_MODEL=openai:gpt-6-luna` is set in Render's environment (see the model change in [evaluation.md](evaluation.md)).
 
 ---
 
