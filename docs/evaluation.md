@@ -69,6 +69,7 @@ Deployed URL: **<https://agrivibe-nww3.onrender.com>** (Render, 15 December 2026
 | Paraphrased overrides get past the input check | Writing attacks for the tests. | Not fixed: written down as the strict `xfail` known gap (see `extension.md`). |
 | Eval gate failed before running | The GitHub secret `OPENAI_API_KEY` contained whitespace or quotes. | Re-entered the secret; the gate then passed. |
 | The urea rate for Bg 352 is not answered | Manual test of the indexed documents. | Correct behaviour: the cultivation guide has no urea amount, and FieldOracle says so instead of inventing one. Kept as failure scenario 18. |
+| Every chat on the live site returned HTTP 500 (16 December) | Render logs: `403 model_not_found … does not have access to model gpt-5.6-luna`. The course's OpenAI keys had moved from `gpt-5.6-luna` to `gpt-6-luna`. | Set `CHAT_MODEL=openai:gpt-6-luna` on Render (live again in minutes, no code change), then changed the default model and judge model in `config.py` through PR #5, whose eval gate passed on the new model. |
 | The weather source failed on the live site | Manual scenarios 3, 10, 15 and 16: the trace says "the weather source returned an error (503)". Open-Meteo's free API refuses requests from Render's shared servers; FieldSat already retries. | No code change needed: the agents report rain as unavailable and lower their confidence. Written down as a deployment limitation. |
 
 ## 5. Limits of this evaluation
